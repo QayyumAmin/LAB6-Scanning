@@ -69,3 +69,28 @@ Metasploit Command Used
 | Step 6 | `set PORTS 8000` | Specifies the target port to scan. |
 | Step 7 | `show options` | Verifies the configured module settings. |
 | Step 8 | `run` | Executes the TCP port scan. |
+
+LAB C - File Analysis and Scanning Result
+
+Question 1 - Packet Analysis Using Wireshark (packet1.pcap)
+
+A. Findings
+
+1. Open the packet1.pcap file using Wireshark.
+2. Apply the display filter icmp to display only ICMP traffic.
+3. Locate Frame 37 in the packet list.
+4. Select Frame 37 and inspect the Packet Details and Packet Bytes panes.
+5. Examine the ICMP packet payload and identify the encoded string.
+6. Decode the Base64 string to reveal the hidden flag.
+
+B. Analysis
+
+During the packet analysis, Frame 37 was identified as containing a Base64-encoded string within the ICMP payload.
+
+The encoded string was: U1VDVEYyMDIze2FpX2lzX2Nvb2x9
+
+The string was decoded using the following Linux command: echo 'U1VDVEYyMDIze2FpX2lzX2Nvb2x9' | base64 -d
+
+The decoded output revealed the flag: SUCTF2023{ai_is_cool}
+   
+
