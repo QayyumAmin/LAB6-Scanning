@@ -87,10 +87,84 @@ B. Analysis
 
 During the packet analysis, Frame 37 was identified as containing a Base64-encoded string within the ICMP payload.
 
+<img width="1920" height="982" alt="Screenshot_2026-12-03_01_23_56" src="https://github.com/user-attachments/assets/85a5bcad-ca44-49e6-928e-8c618b7c8e9e" />
+
 The encoded string was: U1VDVEYyMDIze2FpX2lzX2Nvb2x9
 
 The string was decoded using the following Linux command: echo 'U1VDVEYyMDIze2FpX2lzX2Nvb2x9' | base64 -d
 
 The decoded output revealed the flag: SUCTF2023{ai_is_cool}
+
+<img width="497" height="205" alt="Screenshot 2026-12-02 034635" src="https://github.com/user-attachments/assets/3b50f04c-d5f2-4624-8bd5-407ff0bbb526" />
+
+Question 2 - Analysis of packet2.pcap
+
+A. Tool used
+
+- wireshark
+- Pigpen Cipher Decoder
+- Web Browser
+
+B. Analysis
+
+Step 1: Open the PCAP File
+
+The packet2.pcap file was opened using Wireshark to examine the captured network traffic. The capture contained communication between the client (172.24.20.31) and the FTP server (171.64.20.62).
+
+Step 2: Identify FTP Traffic
+
+The display filter ftp was applied to identify FTP communication. The analysis revealed that the client successfully logged in to the FTP server using an anonymous account.
+
+The following FTP commands were identified:
+
+- USER anonymous : The client attempted to log in using an anonymous account.
+- 230 Login OK : The FTP server accepted the login.
+- RETR global_thermonuclear_war.gamerules.txt : The client requested to download a text file.
+- 226 Transfer complete : The server confirmed that the file transfer was completed.
+<img width="1920" height="983" alt="Screenshot_2026-12-02_04_10_33" src="https://github.com/user-attachments/assets/c3d4d928-ee50-4a05-ae6d-01834b570a31" />
+
+Step 3: Identify the FTP Data Port
+
+The FTP server responded with a passive mode connection:
+
+227 Entering Passive Mode (171,64,20,62,147,65)
+
+The data port was calculated using the FTP passive mode formula:
+
+147 × 256 + 65 = 37697
+
+Therefore, the Wireshark display filter was applied:
+
+tcp.port == 37697
+
+Packet 216 showed an FTP data packet containing 29 bytes of transferred data.
+
+Step 4: Extract the Hidden URL
+
+The TCP stream and packet data were examined. The transferred data revealed the following URL:
+
+https://tinyurl.com/yr5zprz4
+
+The URL was opened in a web browser, which displayed an image containing Pigpen cipher symbols.
+<img width="1920" height="982" alt="Screenshot_2026-12-03_01_23_56" src="https://github.com/user-attachments/assets/7514e74b-20ca-44c3-8440-78c208dfcd0f" />
+<img width="1042" height="388" alt="Screenshot 2026-12-02 042916" src="https://github.com/user-attachments/assets/2faf45f7-ac9f-43d2-a7c5-a67a25c093bb" />
+
+Step 5: Decode the Pigpen Cipher
+
+The image obtained from the URL contained a sequence of Pigpen cipher symbols. A Pigpen cipher decoder was used to translate the symbols into readable text.
+
+The decoded plaintext was:
+
+EXMACHINAAVA
+
+This plaintext was recorded as the result of the cipher decoding.
+
+6. Flag / Decoded Result
+
+The Pigpen cipher image was successfully decoded, producing the plaintext:
+
+EXMACHINAAVA
+
+
    
 
