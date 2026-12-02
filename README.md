@@ -153,18 +153,89 @@ Step 5: Decode the Pigpen Cipher
 
 The image obtained from the URL contained a sequence of Pigpen cipher symbols. A Pigpen cipher decoder was used to translate the symbols into readable text.
 
-The decoded plaintext was:
-
-EXMACHINAAVA
+The decoded plaintext was: EXMACHINAAVA.
 
 This plaintext was recorded as the result of the cipher decoding.
 
 6. Flag / Decoded Result
 
-The Pigpen cipher image was successfully decoded, producing the plaintext:
+The Pigpen cipher image was successfully decoded, producing the plaintext: EXMACHINAAVA
 
-EXMACHINAAVA
+Question 3 - Interpret an Nmap Output
 
+1. What can an attacker do with each port?
 
+| Port | Service | Possible Attacker Activities |
+|---|---|---|
+| 21/tcp | FTP (vsftpd 2.3.4) | Attempt anonymous login, access exposed files, or exploit vulnerable FTP services. |
+| 22/tcp | SSH (OpenSSH 5.3p1) | Attempt password guessing, stolen credential usage, or exploit outdated SSH software. |
+| 80/tcp | HTTP (Apache 2.2.8) | Identify website vulnerabilities, SQL injection, directory traversal, or outdated web components. |
+| 139/tcp | NetBIOS-SSN | Enumerate network shares, identify computers, and collect network information. |
+| 445/tcp | Microsoft-DS (Windows 7 SP1) | Enumerate shared folders, exploit vulnerable SMB services, and attempt unauthorized access. |
+
+2. What vulnerabilities are likely present based on the version?
+
+| Service / Version | Potential Vulnerability |
+|---|---|
+| vsftpd 2.3.4 | Known backdoor vulnerability (CVE-2011-2523). |
+| OpenSSH 5.3p1 | Outdated SSH version with potential security weaknesses. |
+| Apache 2.2.8 | Multiple known vulnerabilities due to outdated web server software. |
+| NetBIOS-SSN | Information disclosure and unauthorized network enumeration. |
+| Windows 7 SP1 / SMB | Potential SMB vulnerabilities, including MS17-010 if unpatched. |
+
+3. Which one is the highest risk and why?
+
+vsftpd 2.3.4 (Port 21) is a major concern because this version is associated with the backdoor vulnerability CVE-2011-2523.
+If the vulnerable version is genuinely present and unpatched, an attacker may gain unauthorized remote command execution.
+Port 445 is also a serious concern because vulnerable SMB services can expose an entire Windows system to remote attacks.
+
+4. What attack path can be built from this?
+
+Reconnaissance - Service Enumeration - Vulnerability Assessment - Initial Access - Further System Compromise
+
+5. What should be the remediation?
+
+- Upgrade vsftpd to a secure, supported version.
+- Upgrade OpenSSH and disable weak authentication methods.
+- Upgrade Apache HTTP Server to a supported version.
+- Disable unnecessary NetBIOS services.
+- Apply Windows security updates and verify SMB patches.
+- Restrict access to ports 21, 22, 80, 139 and 445 using firewall rules.
+- Use strong passwords and monitor suspicious network activities.
+
+Question 4 - Identify the OS (OS Fingerprinting) – TTL
+
+Image 1 - Linux / Unix-based operating system.
+
+Image 2 - Cisco network device / network equipment is a likely identification.
+
+Image 3 - Windows operating system.
+
+Question 5 - Analyse the Nessus file
+
+Question 1: What is the affected port number?
+
+The affected port number is 8009. This port is used by the Apache Tomcat AJP connector to communicate with other web servers.
+
+Question 2: What is the affected protocol?
+
+The affected protocol is TCP, and the service running on this port is AJP13 (Apache JServ Protocol).
+
+Question 3: What is the CVSS score of the vulnerability found?
+
+The Ghostcat vulnerability is commonly assigned a CVSS v3.1 score of 9.8 (Critical).
+This indicates that the vulnerability has a very high security impact because it can potentially be exploited remotely without authentication.
+
+Question 4: Can you find any exploit related to this vulnerability?
+
+Yes. The Nessus scan confirms that the vulnerability was successfully tested.
+The plugin output contains an AJP request targeting: /WEB-INF/web.xml
+This demonstrates that the scanner was able to access a protected application configuration resource through the vulnerable AJP connector.
+The vulnerability may allow attackers to read sensitive files from the affected server. Under certain configurations, it may also lead to remote code execution.
+
+Question 5: Find CVE for this vulnerability.
+
+The CVE associated with the Ghostcat vulnerability is: CVE-2020-1938
+It affects Apache Tomcat's AJP connector and may expose sensitive application files to unauthorized users.
    
 
